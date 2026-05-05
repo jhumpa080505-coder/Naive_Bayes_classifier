@@ -1,0 +1,77 @@
+CIA-1 Assignment:
+Design and Development of an Interactive Web-Based Learning System for Naive Bayes
+Classification
+Problem Statement
+You are required to design a web application that:
+Enables users (especially engineering students) to understand, visualize, and experiment with
+the Naive Bayes algorithm from scratch, using their own dataset.
+The system should explain each step of the algorithm clearly and interactively.
+Functional Requirements
+1. Dataset Input Module
+ Upload dataset (CSV format)
+ Display dataset preview (head, shape, data types)
+2. Preprocessing Interface
+Provide selectable preprocessing options:
+ Missing value handling (mean/mode/imputation)
+ Encoding (Label / One-hot)
+ Feature scaling (if applicable)
+ Feature selection (optional)
+Each step must include:
+ Explanation (what & why)
+ Before vs After comparison
+3. Exploratory Data Analysis (EDA)
+ Feature distributions (histograms, bar plots)
+ Correlation analysis
+ Class distribution visualization
+4. Naive Bayes Learning Module
+The system must visually and mathematically explain each step:
+ Prior probability computation
+ Likelihood estimation
+ Conditional independence assumption
+ Posterior probability calculation
+Students must explicitly show:
+ Formula used
+ Intermediate values
+ Step-by-step computation for at least one sample
+Support at least:
+ Gaussian Naive Bayes
+ Multinomial Naive Bayes
+5. Training Configuration
+ Train-Test Split (user-controlled ratio)
+ Cross-validation option (k-fold, user will provide K value)
+6. Model Training & Visualization
+Display:
+ Class-wise probability distributions
+ Parameter values learned
+7. Prediction & Inference Module
+ Allow user to input a new sample
+ Show:
+o Step-by-step probability computation
+o Final prediction with explanation
+8. Evaluation Metrics
+Display:
+ Confusion Matrix
+ Accuracy, Precision, Recall, F1-score
+ Cross-validation results
+9. Educational Layer
+Your system must:
+ Include tooltips / explanation panels
+ Show mathematical intuition + code + visualization together
+ Provide “Why this step?” explanations
+Interface Design Requirements
+ Clean, modular UI (dashboard style)
+ Step-by-step navigation (like a pipeline)
+ Each stage should be:
+o Expandable
+o Interactive
+ Think of a hybrid of:
+o Notebook-style learning (like Google Colab)
+o GUI-based ML tool
+Deliverables
+1. Working Web Application
+2. Source Code (well documented)
+3. Report including:
+o System design
+o Explanation strategy
+o Screenshots
+Submission link will be provided shortly in your Canvas Portal.

@@ -1,0 +1,82 @@
+CIA-1 Assignment
+Design and Development of an Interactive Web-Based Learning System for Linear
+Regression
+Problem Statement
+You are required to design a web application that:
+Enables users (especially engineering students) to understand, visualize, and experiment with
+Linear Regression from scratch, using their own dataset.
+The system should explain each step of the algorithm clearly and interactively, avoiding
+black-box behaviour and focusing on learning.
+Functional Requirements
+1. Dataset Input Module
+ Upload dataset (CSV format)
+ Display dataset preview (head, shape, data types)
+2. Preprocessing Interface
+Provide selectable preprocessing options:
+ Missing value handling (mean/imputation)
+ Encoding (Label / One-hot for categorical features)
+ Feature scaling (Standardization / Normalization)
+ Feature selection (optional)
+Each step must include:
+ Explanation (what & why)
+ Before vs After comparison
+3. Exploratory Data Analysis (EDA)
+ Feature distributions (histograms, scatter plots)
+ Correlation analysis
+ Relationship visualization (feature vs target plots)
+4. Linear Regression Learning Module
+The system must visually and mathematically explain each step:
+ Hypothesis formulation
+ Cost function definition
+ Error computation
+ Parameter learning
+Include explanation of:
+ Simple Linear Regression
+ Multiple Linear Regression
+Students must explicitly show:
+ Formula used
+ Intermediate values
+ Step-by-step computation for at least one sample
+5. Training Configuration
+ Train-Test Split (user-controlled ratio)
+ Cross-validation option (k-fold, user-defined K value)
+6. Model Training & Visualization
+Display:
+ Regression line (for single feature)
+ Multi-dimensional visualization (if applicable)
+ Learned parameters (coefficients and intercept)
+ Cost convergence (if gradient descent is implemented)
+7. Prediction & Inference Module
+ Allow user to input a new sample
+ Show:
+o Step-by-step prediction computation
+o Final predicted value with explanation
+8. Evaluation Metrics
+Display:
+ Mean Squared Error (MSE)
+ Mean Absolute Error (MAE)
+ R² Score
+ Cross-validation results
+9. Educational Layer
+Your system must:
+ Include tooltips / explanation panels
+ Show mathematical intuition + code + visualization together
+ Provide “Why this step?” explanations
+ Compare predicted vs actual visually
+Interface Design Requirements
+ Clean, modular UI (dashboard style)
+ Step-by-step navigation (like a pipeline)
+ Each stage should be:
+o Expandable
+o Interactive
+Design inspiration:
+ Notebook-style learning (like Google Colab)
+ Combined with GUI-based ML tools
+Deliverables
+1. Working Web Application
+2. Source Code (well documented)
+3. Report including:
+o System design
+o Explanation strategy
+o Screenshots
+Submission link will be provided shortly in your Canvas Portal

@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naive Bayes Classification Learning Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">CIA-1 Assignment</p>
+        <h1>Naive Bayes Classification Learning Studio</h1>
+        <p class="hero-copy">
+          Upload a CSV, preprocess it step by step, inspect the math, train a Naive Bayes classifier from scratch,
+          and compare predicted classes with actual labels without hiding the internals.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="stat"><span>Pipeline</span><strong>Upload -> Learn -> Predict</strong></div>
+        <div class="stat"><span>Model</span><strong>Gaussian + Multinomial NB</strong></div>
+        <div class="stat"><span>Audience</span><strong>Engineering Students</strong></div>
+      </div>
+    </header>
+
+    <main class="pipeline">
+      <details open class="panel">
+        <summary>1. Dataset Input</summary>
+        <div class="panel-body">
+          <div class="grid two">
+            <section class="card">
+              <h2>Upload CSV</h2>
+              <input id="csvFile" type="file" accept=".csv">
+              <p class="hint">The app detects numeric and categorical columns automatically.</p>
+              <button id="loadSampleBtn" type="button">Load Sample Dataset</button>
+            </section>
+            <section class="card explanation">
+              <h2>Why this step?</h2>
+              <p>
+                Naive Bayes learns class probabilities from feature-label pairs. Before training, we need to understand
+                the data shape, column types, and whether cleaning or transformation is required.
+              </p>
+            </section>
+          </div>
+          <section class="card">
+            <h2>Dataset Summary</h2>
+            <div id="datasetSummary" class="placeholder">Upload a dataset to see shape, column types, and preview.</div>
+            <div id="datasetPreview"></div>
+          </section>
+        </div>
+      </details>
+
+      <details open class="panel">
+        <summary>2. Preprocessing Interface</summary>
+        <div class="panel-body">
+          <div class="grid three">
+            <section class="card">
+              <h2>Configuration</h2>
+              <label>Target Column
+                <select id="targetColumn"></select>
+              </label>
+              <label>Feature Columns
+                <select id="featureColumns" multiple size="6"></select>
+              </label>
+              <label>Missing Values
+                <select id="missingStrategy">
+                  <option value="none">Keep As-Is</option>
+                  <option value="mean">Mean / Mode Imputation</option>
+                </select>
+              </label>
+              <label>Encoding
+                <select id="encodingStrategy">
+                  <option value="none">None</option>
+                  <option value="label">Label Encoding</option>
+                  <option value="onehot">One-Hot Encoding</option>
+                </select>
+              </label>
+              <label>Scaling
+                <select id="scalingStrategy">
+                  <option value="none">None</option>
+                  <option value="standard">Standardization</option>
+                  <option value="normalize">Normalization</option>
+                </select>
+              </label>
+              <button id="applyPreprocessingBtn" type="button">Apply Preprocessing</button>
+            </section>
+            <section class="card explanation">
+              <h2>What happens?</h2>
+              <ul>
+                <li>Imputation fills missing numeric values with mean and categorical values with mode.</li>
+                <li>Encoding converts text labels into machine-readable numbers.</li>
+                <li>Scaling is optional; Gaussian Naive Bayes can use numeric units directly, while normalized non-negative values are useful for Multinomial Naive Bayes.</li>
+              </ul>
+            </section>
+            <section class="card">
+              <h2>Before vs After</h2>
+              <div id="preprocessComparison" class="placeholder">Preprocessing output will appear here.</div>
+            </section>
+          </div>
+          <section class="card">
+            <h2>Transformation Log</h2>
+            <div id="preprocessLog" class="placeholder">Each applied step will be explained here.</div>
+          </section>
+        </div>
+      </details>
+
+      <details open class="panel">
+        <summary>3. Exploratory Data Analysis</summary>
+        <div class="panel-body">
+          <div class="grid two">
+            <section class="card">
+              <h2>Correlation Matrix</h2>
+              <div id="correlationTable" class="placeholder">Process data to compute correlations.</div>
+            </section>
+            <section class="card">
+              <h2>Class Distribution</h2>
+              <div id="featureTargetPlots" class="placeholder">Class distribution will be generated after preprocessing.</div>
+            </section>
+          </div>
+          <section class="card">
+            <h2>Distributions</h2>
+            <div id="distributionPlots" class="placeholder">Histogram-style views will appear here.</div>
+          </section>
+        </div>
+      </details>
+
+      <details open class="panel">
+        <summary>4. Naive Bayes Learning Module</summary>
+        <div class="panel-body">
+          <div class="grid two">
+            <section class="card">
+              <h2>Mathematical Intuition</h2>
+              <div id="mathExplanation">
+                <p><strong>Bayes Rule:</strong> P(class | x) = P(class) * P(x | class) / P(x)</p>
+                <p><strong>Naive Assumption:</strong> P(x | class) = P(x1 | class) * P(x2 | class) * ... * P(xn | class)</p>
+                <p><strong>Decision Rule:</strong> choose the class with the highest posterior probability score.</p>
+                <p>
+                  The app estimates prior probabilities and feature likelihoods so you can inspect how each class score
+                  is formed for Gaussian and Multinomial Naive Bayes.
+                </p>
+              </div>
+            </section>
+            <section class="card">
+              <h2>One Sample Worked Out</h2>
+              <div id="sampleComputation" class="placeholder">Train the model to inspect step-by-step computation.</div>
+            </section>
+          </div>
+        </div>
+      </details>
+
+      <details open class="panel">
+        <summary>5. Training Configuration</summary>
+        <div class="panel-body">
+          <div class="grid three">
+            <section class="card">
+              <h2>Training Controls</h2>
+              <label>Train Split Ratio
+                <input id="trainRatio" type="range" min="50" max="90" value="80">
+              </label>
+              <div id="trainRatioLabel" class="mono">80% train / 20% test</div>
+              <label>Naive Bayes Variant
+                <select id="learningRate">
+                  <option value="gaussian">Gaussian Naive Bayes</option>
+                  <option value="multinomial">Multinomial Naive Bayes</option>
+                </select>
+              </label>
+              <label>Laplace Smoothing
+                <input id="iterations" type="number" min="0" max="10" step="0.1" value="1">
+              </label>
+              <label>Cross Validation
+                <select id="cvEnabled">
+                  <option value="no">Disabled</option>
+                  <option value="yes">Enabled</option>
+                </select>
+              </label>
+              <label>K Folds
+                <input id="kFolds" type="number" min="2" max="10" step="1" value="5">
+              </label>
+              <button id="trainModelBtn" type="button">Train Model</button>
+            </section>
+            <section class="card explanation">
+              <h2>Gaussian vs Multinomial</h2>
+              <p>
+                Gaussian Naive Bayes estimates a normal distribution for each numeric feature within each class.
+                Multinomial Naive Bayes uses non-negative feature counts or weights with Laplace smoothing.
+              </p>
+            </section>
+            <section class="card">
+              <h2>Learned Probabilities</h2>
+              <div id="parameterOutput" class="placeholder">Priors and likelihood parameters will appear here.</div>
+            </section>
+          </div>
+        </div>
+      </details>
+
+      <details open class="panel">
+        <summary>6. Model Training & Visualization</summary>
+        <div class="panel-body">
+          <div class="grid two">
+            <section class="card">
+              <h2>Class Priors</h2>
+              <div id="costChart" class="placeholder">Class prior probabilities will be plotted here.</div>
+            </section>
+            <section class="card">
+              <h2>Predicted vs Actual Classes</h2>
+              <div id="predictionChart" class="placeholder">Prediction comparison will appear after training.</div>
+            </section>
+          </div>
+          <section class="card">
+            <h2>Posterior Rule</h2>
+            <div id="regressionPlot" class="placeholder">Naive Bayes posterior rule summary will appear here.</div>
+          </section>
+        </div>
+      </details>
+
+      <details open class="panel">
+        <summary>7. Prediction & Inference</summary>
+        <div class="panel-body">
+          <div class="grid two">
+            <section class="card">
+              <h2>New Sample Input</h2>
+              <form id="predictionForm" class="stack"></form>
+              <button id="predictBtn" type="button">Predict</button>
+            </section>
+            <section class="card">
+              <h2>Step-by-Step Inference</h2>
+              <div id="predictionExplanation" class="placeholder">Train the model first, then enter a sample.</div>
+            </section>
+          </div>
+        </div>
+      </details>
+
+      <details open class="panel">
+        <summary>8. Evaluation Metrics</summary>
+        <div class="panel-body">
+          <section class="card">
+            <h2>Performance</h2>
+            <div id="metricsOutput" class="placeholder">Confusion matrix, accuracy, precision, recall, F1, and cross-validation scores will appear here.</div>
+          </section>
+        </div>
+      </details>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
